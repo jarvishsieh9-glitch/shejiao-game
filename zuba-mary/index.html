@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>租霸小瑪莉</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC",sans-serif;background:radial-gradient(120% 90% at 50% 0%,#3a1030 0%,#160a24 55%,#0a0616 100%);color:#fff;min-height:100dvh}
+.wrap{max-width:430px;margin:0 auto;padding:14px 12px 28px}
+h1{margin:2px 0 0;text-align:center;font-size:34px;letter-spacing:6px;color:#ffd94d;text-shadow:0 0 18px #ff9d00,0 3px 0 #b3005e}
+.sub{text-align:center;color:#ffb3d9;font-size:13px;margin:4px 0 12px;letter-spacing:2px}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+.stat{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,217,77,.35);border-radius:12px;padding:8px;text-align:center}
+.stat b{display:block;font-size:20px;color:#ffd94d}
+.stat span{font-size:11px;color:#cfc4e8;letter-spacing:2px}
+.board{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:5px;aspect-ratio:1;background:rgba(0,0,0,.35);border:2px solid #ff2e88;border-radius:18px;padding:8px;box-shadow:0 0 28px rgba(255,46,136,.45),inset 0 0 30px rgba(0,0,0,.6)}
+.cell{border-radius:10px;background:linear-gradient(160deg,#2b1b4d,#1a1033);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:2px;transition:transform .08s,box-shadow .08s;user-select:none}
+.cell .ic{font-size:19px;line-height:1}
+.cell .nm{font-size:10px;margin-top:2px;color:#e8e0ff;white-space:nowrap}
+.cell .mx{font-size:11px;font-weight:800;color:#ffd94d}
+.cell .bet{font-size:10px;font-weight:800;color:#0a0616;background:#ffd94d;border-radius:99px;padding:0 6px;margin-top:2px;display:none}
+.cell.hasbet{border-color:#ffd94d}
+.cell.hasbet .bet{display:block}
+.cell.lit{background:linear-gradient(160deg,#ffe259,#ffa751);box-shadow:0 0 18px #ffd94d;transform:scale(1.07);z-index:2}
+.cell.lit .nm{color:#3a1030}.cell.lit .mx{color:#b3005e}
+.cell.locked{filter:grayscale(1);opacity:.45}
+.cell.unlocked{border-color:#ff2e88;box-shadow:0 0 14px rgba(255,46,136,.8)}
+.center{grid-column:2/6;grid-row:2/6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 35%,rgba(255,46,136,.25),rgba(0,0,0,.25) 70%);border-radius:14px;padding:10px}
+.center .big{font-size:44px}
+.center .msg{font-size:17px;font-weight:800;line-height:1.45;min-height:50px}
+.center .hint{font-size:12px;color:#cfc4e8;line-height:1.6}
+.rage{font-size:13px;color:#ff8fbf;letter-spacing:2px;margin-top:4px}
+.btns{display:flex;gap:10px;margin-top:14px}
+button{font-family:inherit;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:900;cursor:pointer;letter-spacing:2px}
+#spin{flex:2;background:linear-gradient(180deg,#ff5da2,#e6005c);color:#fff;box-shadow:0 6px 0 #8f003a,0 10px 24px rgba(230,0,92,.5)}
+#spin:active{transform:translateY(4px);box-shadow:0 2px 0 #8f003a}
+#spin:disabled{filter:grayscale(.7);opacity:.6}
+#clear{flex:1;background:rgba(255,255,255,.1);color:#e8e0ff;border:1px solid rgba(255,255,255,.25)}
+.settle{margin-top:14px;background:#fff8e6;color:#2b1b4d;border-radius:14px;padding:14px;text-align:center;display:none}
+.settle .line{font-size:19px;font-weight:900;line-height:1.5}
+.settle button{background:#2b1b4d;color:#ffd94d;padding:10px 18px;font-size:14px;margin-top:10px}
+.modal{position:fixed;inset:0;background:rgba(5,2,12,.82);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal.on{display:flex}
+.card{background:linear-gradient(170deg,#2b1b4d,#160a24);border:2px solid #ffd94d;border-radius:20px;padding:24px 18px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 40px rgba(255,217,77,.35)}
+.card h2{margin:0 0 6px;color:#ffd94d;letter-spacing:3px}
+.card p{color:#e8e0ff;line-height:1.7}
+.card .amt{font-size:36px;font-weight:900;color:#7dffb0}
+.choices{display:flex;gap:10px;margin-top:14px}
+.choices button{flex:1}
+#ontime{background:#00b36b;color:#fff}#late{background:#e6005c;color:#fff}
+#take{width:100%;margin-top:10px;background:#ffd94d;color:#2b1b4d}
+.rules{font-size:12px;color:#9d8fc4;line-height:1.8;margin-top:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>租霸小瑪莉</h1>
+<div class="sub">押中租霸，反而賺錢</div>
+<div class="bar">
+<div class="stat"><b id="bal">100</b><span>押金幣</span></div>
+<div class="stat"><b id="betTotal">0</b><span>本局押注</span></div>
+<div class="stat"><b id="rageN">0 / 2</b><span>怨氣</span></div>
+</div>
+<div class="board" id="board">
+<div class="center">
+<div class="big" id="cIcon">🚪</div>
+<div class="msg" id="cMsg">點格子押注<br>連點同事件加注</div>
+<div class="hint">押的是事件，不是單格<br>差一格沒中，怨氣 +1<br>怨氣滿 2，解鎖 x50／x100</div>
+<div class="rage" id="rageTxt"></div>
+</div>
+</div>
+<div class="btns">
+<button id="clear">清除押注</button>
+<button id="spin">開門！</button>
+</div>
+<div class="settle" id="settle">
+<div class="line" id="settleLine"></div>
+<button id="copyBtn">複製結算句去留言</button>
+</div>
+<div class="rules">灰格＝未解鎖，停中退回本局押注。中獎可比倍：猜下一位房客準時繳租或遲交，猜中翻倍、猜錯歸零。</div>
+</div>
+
+<div class="modal" id="modal">
+<div class="card">
+<h2>比倍？</h2>
+<p>下一位房客，會準時繳租，還是遲交？<br>猜中翻倍可連比，猜錯全部歸零。</p>
+<div class="amt" id="pendingAmt">0</div>
+<div class="choices">
+<button id="ontime">準時繳租</button>
+<button id="late">遲交</button>
+</div>
+<button id="take">先收下，不比了</button>
+</div>
+</div>
+
+<script>
+const EVENTS={
+ late:{name:"遲交租金",icon:"🕐",mult:2},
+ noise:{name:"半夜噪音",icon:"🔊",mult:3},
+ nail:{name:"牆壁釘洞",icon:"🔨",mult:5},
+ balcony:{name:"垃圾陽台",icon:"🗑️",mult:10},
+ owe:{name:"欠租三月",icon:"💸",mult:20},
+ vanish:{name:"人間蒸發",icon:"👻",mult:50,high:true},
+ hoard:{name:"垃圾屋",icon:"🏚️",mult:100,high:true}
+};
+// 20 格環繞順序：遲交6 噪音4 釘洞3 陽台3 欠租2 蒸發1 垃圾屋1
+const RING=["late","noise","nail","late","balcony","noise","late","owe","late","nail","balcony","noise","late","vanish","noise","late","nail","owe","balcony","hoard"];
+// 6x6 外圈座標（順時針）
+const POS=[];
+for(let c=1;c<=6;c++)POS.push([1,c]);
+for(let r=2;r<=6;r++)POS.push([r,6]);
+for(let c=5;c>=1;c--)POS.push([6,c]);
+for(let r=5;r>=2;r--)POS.push([r,1]);
+
+let balance=100,rage=0,bets={},spinning=false,pending=0,lastLine="";
+const $=id=>document.getElementById(id);
+const board=$("board"),cells=[];
+
+RING.forEach((key,i)=>{
+ const e=EVENTS[key],d=document.createElement("div");
+ d.className="cell"+(e.high?" locked":"");
+ d.style.gridRow=POS[i][0];d.style.gridColumn=POS[i][1];
+ d.innerHTML=`<div class="ic">${e.icon}</div><div class="nm">${e.name}</div><div class="mx">x${e.mult}</div><div class="bet"></div>`;
+ d.onclick=()=>placeBet(key);
+ board.appendChild(d);cells.push(d);
+});
+
+let AC=null;
+function beep(f=880,t=.05){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t);o.start();o.stop(AC.currentTime+t);}catch(e){}}
+
+function betSum(){return Object.values(bets).reduce((a,b)=>a+b,0);}
+function unlocked(){return rage>=2;}
+function render(){
+ $("bal").textContent=balance;
+ $("betTotal").textContent=betSum();
+ $("rageN").textContent=Math.min(rage,2)+" / 2";
+ $("rageTxt").textContent=unlocked()?"🔥 怨氣爆發！x50／x100 已解鎖":"";
+ cells.forEach((d,i)=>{
+  const key=RING[i],b=bets[key]||0;
+  d.classList.toggle("hasbet",b>0);
+  d.querySelector(".bet").textContent=b>0?"押 "+b:"";
+  if(EVENTS[key].high){
+   d.classList.toggle("locked",!unlocked());
+   d.classList.toggle("unlocked",unlocked());
+  }
+ });
+ $("spin").textContent=balance<=0&&betSum()===0?"房東再掏 100":"開門！";
+}
+function placeBet(key){
+ if(spinning)return;
+ if(balance<=0){msg("🚪","押金沒了<br>先按房東再掏");return;}
+ balance--;bets[key]=(bets[key]||0)+1;beep(660,.04);render();
+}
+$("clear").onclick=()=>{if(spinning)return;balance+=betSum();bets={};render();};
+function msg(icon,html){$("cIcon").textContent=icon;$("cMsg").innerHTML=html;}
+function showSettle(line){lastLine=line;$("settleLine").textContent="「"+line+"」";$("settle").style.display="block";}
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(lastLine);$("copyBtn").textContent="已複製";}catch(e){$("copyBtn").textContent=lastLine;}};
+
+$("spin").onclick=()=>{
+ if(spinning)return;
+ if(balance<=0&&betSum()===0){balance+=100;msg("💰","房東默默<br>又掏了 100");render();return;}
+ if(betSum()===0){msg("👉","先點格子押注<br>押中租霸才賺錢");return;}
+ spinning=true;$("spin").disabled=true;$("settle").style.display="none";
+ const wasUnlocked=unlocked();
+ const target=Math.floor(Math.random()*20);
+ const laps=3+Math.floor(Math.random()*3); // 3–5 圈
+ let steps=laps*20+((target-currentPos())+20)%20;
+ if(steps<60)steps+=20;
+ let i=0,pos=currentPos();
+ const tick=()=>{
+  cells.forEach(d=>d.classList.remove("lit"));
+  pos=(pos+1)%20;cells[pos].classList.add("lit");
+  beep(500+ (i/steps)*700,.03);
+  i++;
+  if(i<steps){
+   const p=i/steps;
+   const delay=p<.55?42:p<.8?80:p<.92?150:260; // 最後逐格跳
+   setTimeout(tick,delay);
+  }else{
+   spinning=false;$("spin").disabled=false;
+   settle(pos,wasUnlocked);
+  }
+ };
+ tick();
+};
+let _pos=0;
+function currentPos(){return _pos;}
+function settle(pos,wasUnlocked){_pos=pos;
+ const key=RING[pos],e=EVENTS[key],total=betSum(),myBet=bets[key]||0;
+ msg(e.icon,e.name+"<br>x"+e.mult);
+ if(e.high&&!wasUnlocked){
+  balance+=total; // 灰格停中退押金
+  showSettle("停在灰格，押金退回來了，怨氣還在累積");
+  msg(e.icon,"灰格未解鎖<br>本局押注全退");
+ }else if(myBet>0){
+  pending=myBet*e.mult;
+  rage=0;
+  if(key==="hoard")showSettle("我押中垃圾屋 x100，現實裡押金還不夠賠");
+  else if(key==="vanish")showSettle("我押中人間蒸發 x50，人找不到，錢先找到了");
+  else showSettle("我押中"+e.name+" x"+e.mult+"，押中租霸反而賺錢");
+  beep(1320,.18);if(navigator.vibrate)navigator.vibrate([60,40,120]);
+  bets={};render();
+  $("pendingAmt").textContent=pending;
+  $("modal").classList.add("on");
+  return;
+ }else{
+  // 差一格：停格與任一押注格環上相鄰
+  const near=[(pos+19)%20,(pos+1)%20].some(p=>(bets[RING[p]]||0)>0);
+  const nearHoard=[(pos+19)%20,(pos+1)%20].some(p=>RING[p]==="hoard");
+  if(near&&!wasUnlocked){rage=Math.min(rage+1,2);}
+  if(nearHoard)showSettle("差一格就是垃圾屋，我押金先沒了");
+  else if(near)showSettle("差一格就中了，怨氣 +1，下一把更想押");
+  else showSettle("沒押中，押金先沒了，房客還在裡面");
+  if(near)msg(e.icon,"差一格！<br>怨氣 "+Math.min(rage,2)+" / 2");
+ }
+ if(wasUnlocked)rage=0; // 解鎖局用完歸零
+ bets={};render();
+}
+function guess(choice){
+ const answer=Math.random()<.5?"ontime":"late";
+ if(choice===answer){
+  pending*=2;$("pendingAmt").textContent=pending;
+  beep(1560,.15);msg("🎉","猜中了！<br>獎金翻倍");
+ }else{
+  pending=0;$("modal").classList.remove("on");
+  msg("💸","猜錯，全部歸零<br>下一位房客不講武德");
+  showSettle("比倍猜錯全歸零，我到底在租給誰");
+  render();
+ }
+}
+$("ontime").onclick=()=>guess("ontime");
+$("late").onclick=()=>guess("late");
+$("take").onclick=()=>{balance+=pending;pending=0;$("modal").classList.remove("on");msg("💰","收下獎金<br>押金暫時保住了");render();};
+render();
+</script>
+</body>
+</html>

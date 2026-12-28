@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>積讀俱樂部會員卡</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#2b2118;--paper:#f3ead8;--gold:#b8912f;--red:#8c2f26}
+  body{min-height:100dvh;font-family:"Noto Serif TC","Songti TC",serif;color:var(--ink);
+    background:
+      radial-gradient(120% 60% at 50% -10%,#5a4230 0%,transparent 60%),
+      repeating-linear-gradient(90deg,#3a2a1e 0 46px,#43301f 46px 48px,#34261a 48px 92px,#2c2015 92px 94px),
+      #33261a;
+    display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px}
+  h1{color:#e9dcc0;font-size:26px;letter-spacing:.35em;text-indent:.35em;font-weight:700;
+     text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .sub{color:#c9b48c;font-size:13px;letter-spacing:.2em;margin:10px 0 26px}
+  .panel{width:min(420px,100%);background:linear-gradient(160deg,#f7efdc,#eadfc6);
+    border:1px solid #cbb98f;border-radius:14px;padding:20px;
+    box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 #fff8}
+  label{font-size:14px;letter-spacing:.15em;display:block;margin-bottom:10px}
+  .row{display:flex;gap:10px}
+  input[type=number]{flex:1;min-width:0;font:inherit;font-size:22px;text-align:center;
+    padding:12px;border:1.5px solid #b39b63;border-radius:10px;background:#fffdf4;color:var(--ink)}
+  button{font:inherit;letter-spacing:.2em;text-indent:.2em;cursor:pointer;border:none;border-radius:10px;
+    padding:12px 20px;background:linear-gradient(160deg,#a53a2d,#7e2a20);color:#f6e8d2;font-size:16px;
+    box-shadow:0 6px 16px rgba(126,42,32,.4)}
+  button:active{transform:translateY(1px)}
+  .upload{margin-top:14px;font-size:13px;color:#6d5a3a;display:flex;align-items:center;gap:8px;cursor:pointer}
+  .upload input{display:none}
+  .upload span{border:1px dashed #b39b63;border-radius:8px;padding:6px 12px;background:#fff8}
+  /* ---- 會員卡 ---- */
+  #card{width:min(420px,100%);aspect-ratio:1.586;margin-top:26px;border-radius:18px;position:relative;
+    overflow:hidden;color:#f2e7cf;isolation:isolate;
+    background:
+      linear-gradient(115deg,rgba(20,14,8,.82),rgba(43,30,18,.68) 55%,rgba(20,14,8,.85)),
+      repeating-linear-gradient(90deg,#6b4a2f 0 26px,#7d3b2e 26px 40px,#44513c 40px 62px,#31455c 62px 80px,#8a6d3b 80px 96px,#5c3550 96px 112px);
+    background-size:cover;background-position:center;
+    box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 0 0 1px #d9bd7a66,inset 0 1px 0 #ffffff33;
+    padding:22px 24px;display:flex;flex-direction:column}
+  #card::after{content:"";position:absolute;inset:10px;border:1px solid #d9bd7a88;border-radius:12px;pointer-events:none}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;z-index:1}
+  .club{font-size:15px;letter-spacing:.4em;color:#e6cf9a}
+  .club small{display:block;font-size:9px;letter-spacing:.3em;color:#c9b48c;margin-top:4px}
+  .seal{width:46px;height:46px;border:2px solid #c4503f;border-radius:8px;color:#e0705c;
+    display:grid;place-items:center;font-size:15px;line-height:1.15;transform:rotate(6deg);
+    background:rgba(140,47,38,.18);text-align:center}
+  .level{margin-top:auto;z-index:1}
+  .level .lv{font-size:30px;font-weight:700;letter-spacing:.12em;
+    background:linear-gradient(100deg,#f4e2ae,#c9a24a 55%,#f0d896);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .declare{font-size:15px;line-height:1.7;margin-top:6px;color:#efe3c8}
+  .card-bot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;z-index:1;
+    font-size:12px;letter-spacing:.18em;color:#cdbb92}
+  .card-bot b{font-size:20px;color:#f2e7cf;letter-spacing:.05em}
+  .hint{color:#c9b48c;font-size:12px;letter-spacing:.2em;margin-top:18px}
+</style>
+</head>
+<body>
+  <h1>積讀俱樂部</h1>
+  <p class="sub">買書是收藏，讀書是緣分</p>
+
+  <div class="panel">
+    <label for="count">你家未讀的書，有幾本？</label>
+    <div class="row">
+      <input id="count" type="number" inputmode="numeric" min="0" max="9999" placeholder="例如 47">
+      <button id="make" type="button">入會</button>
+    </div>
+    <label class="upload">書櫃底圖（可選）<span>上傳我的書櫃照片</span>
+      <input id="bg" type="file" accept="image/*">
+    </label>
+  </div>
+
+  <div id="card" aria-live="polite">
+    <div class="card-top">
+      <div class="club">積讀俱樂部<small>TSUNDOKU CLUB · EST. 買的那天</small></div>
+      <div class="seal">積讀<br>認證</div>
+    </div>
+    <div class="level">
+      <div class="lv" id="lv">待入會</div>
+      <p class="declare" id="declare">輸入未讀本數，領你的會員卡。誠實一點，書櫃都看著。</p>
+    </div>
+    <div class="card-bot">
+      <span>未讀 <b id="num">—</b> 本</span>
+      <span id="memberNo">NO. ????</span>
+    </div>
+  </div>
+  <p class="hint">截圖即入會證明 · 不用真的讀完</p>
+
+<script>
+const TIERS = [
+  { max: 0,    lv: "誠實路人",     declare: "一本未讀都沒有。你不是來入會的，你是來參觀的。" },
+  { max: 10,   lv: "入門積讀員",   declare: "買了，翻了序，覺得自己已經懂了。入門款，氣勢先到。" },
+  { max: 30,   lv: "書櫃造景師",   declare: "書是拿來讓房間看起來有在思考的。思考本身，改天再說。" },
+  { max: 60,   lv: "特價節受害者", declare: "不是愛買，是折扣先動的手。湊滿額的那幾本，至今未拆封。" },
+  { max: 100,  lv: "積讀俱樂部理事", declare: "未讀破百還敢進書店。這不是習慣，這是立場。" },
+  { max: 200,  lv: "私人圖書館館長", declare: "家裡是圖書館，差別只在沒人來借，包括你自己。" },
+  { max: Infinity, lv: "傳說級積讀者", declare: "書比時間多，藉口比書多。下一代會繼承你的未讀清單。" },
+];
+function tierFor(n){ return TIERS.find(t => n <= t.max); }
+
+const $ = id => document.getElementById(id);
+function makeCard(){
+  const raw = $("count").value.trim();
+  const n = Number(raw);
+  if(raw === "" || !Number.isInteger(n) || n < 0 || n > 9999){
+    $("lv").textContent = "先報數";
+    $("declare").textContent = "輸入 0 到 9999 之間的未讀本數。少報也沒關係，俱樂部不查帳。";
+    return;
+  }
+  const t = tierFor(n);
+  $("lv").textContent = t.lv;
+  $("declare").textContent = t.declare;
+  $("num").textContent = n;
+  $("memberNo").textContent = "NO. " + String(1000 + (n * 37) % 9000);
+}
+$("make").addEventListener("click", makeCard);
+$("count").addEventListener("keydown", e => { if(e.key === "Enter") makeCard(); });
+$("bg").addEventListener("change", e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { $("card").style.backgroundImage =
+    `linear-gradient(115deg,rgba(20,14,8,.82),rgba(43,30,18,.62) 55%,rgba(20,14,8,.85)),url(${r.result})`; };
+  r.readAsDataURL(f);
+});
+</script>
+</body>
+</html>
