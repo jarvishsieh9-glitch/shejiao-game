@@ -1,238 +1,198 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
-<head>
-<meta charset="utf-8">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>租霸小瑪莉</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Noto Sans TC","PingFang TC",sans-serif;background:radial-gradient(120% 90% at 50% 0%,#3a1030 0%,#160a24 55%,#0a0616 100%);color:#fff;min-height:100dvh}
-.wrap{max-width:430px;margin:0 auto;padding:14px 12px 28px}
-h1{margin:2px 0 0;text-align:center;font-size:34px;letter-spacing:6px;color:#ffd94d;text-shadow:0 0 18px #ff9d00,0 3px 0 #b3005e}
-.sub{text-align:center;color:#ffb3d9;font-size:13px;margin:4px 0 12px;letter-spacing:2px}
-.bar{display:flex;gap:8px;margin-bottom:10px}
-.stat{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,217,77,.35);border-radius:12px;padding:8px;text-align:center}
-.stat b{display:block;font-size:20px;color:#ffd94d}
-.stat span{font-size:11px;color:#cfc4e8;letter-spacing:2px}
-.board{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:5px;aspect-ratio:1;background:rgba(0,0,0,.35);border:2px solid #ff2e88;border-radius:18px;padding:8px;box-shadow:0 0 28px rgba(255,46,136,.45),inset 0 0 30px rgba(0,0,0,.6)}
-.cell{border-radius:10px;background:linear-gradient(160deg,#2b1b4d,#1a1033);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:2px;transition:transform .08s,box-shadow .08s;user-select:none}
-.cell .ic{font-size:19px;line-height:1}
-.cell .nm{font-size:10px;margin-top:2px;color:#e8e0ff;white-space:nowrap}
-.cell .mx{font-size:11px;font-weight:800;color:#ffd94d}
-.cell .bet{font-size:10px;font-weight:800;color:#0a0616;background:#ffd94d;border-radius:99px;padding:0 6px;margin-top:2px;display:none}
-.cell.hasbet{border-color:#ffd94d}
-.cell.hasbet .bet{display:block}
-.cell.lit{background:linear-gradient(160deg,#ffe259,#ffa751);box-shadow:0 0 18px #ffd94d;transform:scale(1.07);z-index:2}
-.cell.lit .nm{color:#3a1030}.cell.lit .mx{color:#b3005e}
-.cell.locked{filter:grayscale(1);opacity:.45}
-.cell.unlocked{border-color:#ff2e88;box-shadow:0 0 14px rgba(255,46,136,.8)}
-.center{grid-column:2/6;grid-row:2/6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 35%,rgba(255,46,136,.25),rgba(0,0,0,.25) 70%);border-radius:14px;padding:10px}
-.center .big{font-size:44px}
-.center .msg{font-size:17px;font-weight:800;line-height:1.45;min-height:50px}
-.center .hint{font-size:12px;color:#cfc4e8;line-height:1.6}
-.rage{font-size:13px;color:#ff8fbf;letter-spacing:2px;margin-top:4px}
-.btns{display:flex;gap:10px;margin-top:14px}
-button{font-family:inherit;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:900;cursor:pointer;letter-spacing:2px}
-#spin{flex:2;background:linear-gradient(180deg,#ff5da2,#e6005c);color:#fff;box-shadow:0 6px 0 #8f003a,0 10px 24px rgba(230,0,92,.5)}
-#spin:active{transform:translateY(4px);box-shadow:0 2px 0 #8f003a}
-#spin:disabled{filter:grayscale(.7);opacity:.6}
-#clear{flex:1;background:rgba(255,255,255,.1);color:#e8e0ff;border:1px solid rgba(255,255,255,.25)}
-.settle{margin-top:14px;background:#fff8e6;color:#2b1b4d;border-radius:14px;padding:14px;text-align:center;display:none}
-.settle .line{font-size:19px;font-weight:900;line-height:1.5}
-.settle button{background:#2b1b4d;color:#ffd94d;padding:10px 18px;font-size:14px;margin-top:10px}
-.modal{position:fixed;inset:0;background:rgba(5,2,12,.82);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+<title>租霸小瑪莉</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC",sans-serif;min-height:100dvh;color:#fff;background:radial-gradient(90% 60% at 50% 0%,#5a3a22,#2e1c12 55%,#170d08)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.5) 46px 48px),repeating-linear-gradient(90deg,transparent 0 92px,rgba(0,0,0,.35) 92px 94px)}
+.wrap{max-width:440px;margin:0 auto;padding:12px 10px 30px;position:relative}
+.cabinet{position:relative;border-radius:34px;padding:16px 14px 18px;background:linear-gradient(165deg,#ff6b5e,#e63329 34%,#b81d16 72%,#8f130e);box-shadow:inset 0 3px 6px rgba(255,255,255,.65),inset 0 -14px 24px rgba(0,0,0,.45),inset 3px 0 8px rgba(255,255,255,.25),0 24px 44px rgba(0,0,0,.65)}
+.cabinet::before{content:"";position:absolute;inset:8px;border-radius:28px;pointer-events:none;border:2px solid rgba(255,255,255,.22)}
+.screw{position:absolute;width:14px;height:14px;border-radius:50%;z-index:3;background:radial-gradient(circle at 35% 30%,#f4f4f4,#9a9a9a 55%,#555);box-shadow:inset 0 -2px 3px rgba(0,0,0,.6)}
+.screw::after{content:"";position:absolute;left:1px;right:1px;top:6px;height:2px;background:#444;transform:rotate(38deg)}
+.s1{top:12px;left:12px}.s2{top:12px;right:12px}.s3{bottom:12px;left:12px}.s4{bottom:12px;right:12px}
+.marquee{margin:2px 8px 12px;border-radius:18px;padding:12px 8px 10px;text-align:center;background:linear-gradient(180deg,#fff6c9,#ffd94d 55%,#ffb400);box-shadow:inset 0 2px 4px #fff,inset 0 -6px 10px rgba(160,90,0,.55),0 5px 0 #7a4d00,0 10px 18px rgba(0,0,0,.4)}
+h1{margin:0;font-size:36px;letter-spacing:7px;color:#c4002f;text-shadow:0 2px 0 #fff}
+.sub{color:#7a3b00;font-size:13px;font-weight:800;letter-spacing:3px}
+.bulbs{display:flex;justify-content:space-between;padding:0 4px;margin-top:8px}
+.bulbs i{width:11px;height:11px;border-radius:50%;background:#fff3b0;box-shadow:0 0 8px 3px rgba(255,190,0,.85);animation:chase .7s infinite alternate}
+.bulbs i:nth-child(even){animation-delay:.35s;background:#ff8fa3;box-shadow:0 0 8px 3px rgba(255,60,110,.7)}
+@keyframes chase{from{filter:brightness(.55)}to{filter:brightness(1.35)}}
+.toprow{display:flex;gap:8px;margin:0 4px 10px}
+.stat{flex:1;background:linear-gradient(180deg,#241016,#12060b);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:6px 4px;text-align:center;box-shadow:inset 0 4px 10px #000}
+.stat b{display:block;font-size:21px;color:#ff3b30;font-family:"Courier New",monospace;text-shadow:0 0 9px rgba(255,40,30,.9)}
+.stat span{font-size:11px;color:#ffd9a8;letter-spacing:2px;font-weight:700}
+.slot{flex:0 0 62px;border-radius:12px;background:linear-gradient(165deg,#f2f2f2,#bdbdbd 55%,#8a8a8a);box-shadow:inset 0 2px 3px #fff,inset 0 -5px 8px rgba(0,0,0,.45),0 3px 0 #5c0d09;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.slot .hole{width:7px;height:30px;border-radius:4px;background:#111;box-shadow:inset 0 2px 5px #000}
+.slot span{font-size:10px;font-weight:900;color:#5c0d09;letter-spacing:2px}
+.slot.coin .hole{animation:coinIn .28s}
+@keyframes coinIn{40%{box-shadow:0 0 12px 4px rgba(255,210,0,.95)}}
+.board{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:5px;aspect-ratio:1;background:linear-gradient(170deg,#fff8e1,#f3e2b3 70%,#e6cf96);border-radius:20px;padding:9px;box-shadow:inset 0 3px 8px rgba(120,80,0,.45),0 5px 0 #6e0f0a}
+.cell{position:relative;border-radius:11px;cursor:pointer;padding:9px 2px 2px;touch-action:manipulation;background:linear-gradient(180deg,#fff,#ffeec2 60%,#f7d98b);border:1px solid #d9b45c;color:#5c2e00;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 #c79a3d,inset 0 1px 0 #fff;transition:transform .05s,box-shadow .05s,filter .12s}
+.cell:active,.cell.pressed{transform:translateY(3px) scale(.97);box-shadow:0 0 0 #c79a3d,inset 0 3px 7px rgba(120,80,0,.5)}
+.cell .bulb{position:absolute;top:3px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8c9a0 60%,#a98f55);box-shadow:inset 0 -2px 3px rgba(90,60,0,.55)}
+.cell .ic{font-size:18px;line-height:1.05}.cell .nm{font-size:10px;font-weight:800;white-space:nowrap}
+.cell .mx{font-size:11px;font-weight:900;color:#c4002f}
+.cell .bet{font-size:10px;font-weight:900;color:#fff;background:#e63329;border-radius:99px;padding:0 6px;display:none}
+.cell.hasbet{outline:3px solid #e63329;outline-offset:-3px}.cell.hasbet .bet{display:block}
+.cell.lit{background:linear-gradient(180deg,#fff7ae,#ffd94d 60%,#ff9d00);transform:scale(1.1);z-index:2;box-shadow:0 0 22px 6px rgba(255,180,0,.9),0 3px 0 #c79a3d}
+.cell.lit .bulb{background:radial-gradient(circle at 40% 35%,#fff,#ffe259 45%,#ff8a00);box-shadow:0 0 16px 7px rgba(255,170,0,.95)}
+.cell.trail1{filter:brightness(1.28);box-shadow:0 0 15px 3px rgba(255,180,0,.65),0 3px 0 #c79a3d}
+.cell.trail1 .bulb{box-shadow:0 0 11px 4px rgba(255,170,0,.75)}
+.cell.trail2{filter:brightness(1.15);box-shadow:0 0 9px 2px rgba(255,180,0,.4),0 3px 0 #c79a3d}
+.cell.trail2 .bulb{box-shadow:0 0 7px 3px rgba(255,170,0,.5)}
+.cell.trail3{filter:brightness(1.06)}.cell.trail3 .bulb{box-shadow:0 0 4px 2px rgba(255,170,0,.3)}
+.cell.locked{filter:grayscale(1);opacity:.5}
+.cell.unlocked{outline:3px solid #ff2e88;outline-offset:-3px;animation:pulse .5s infinite alternate}
+@keyframes pulse{to{box-shadow:0 3px 0 #c79a3d,0 0 18px 4px rgba(255,46,136,.9)}}
+.center{grid-column:2/6;grid-row:2/6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 32%,#fffdf2,#ffe9b0 75%);border:2px dashed #d9a83d;border-radius:15px;padding:8px;color:#5c2e00}
+.center .big{font-size:42px}.center .msg{font-size:17px;font-weight:900;line-height:1.45;min-height:50px}
+.center .hint{font-size:12px;color:#8a6420;line-height:1.6;font-weight:700}
+.rage{font-size:13px;color:#c4002f;font-weight:900;letter-spacing:2px}
+.combo{font-size:13px;font-weight:900;color:#e63329;min-height:18px}
+.center.heartbeat{animation:heart .42s}@keyframes heart{25%{transform:scale(1.035)}55%{transform:scale(.995)}}
+.btns{display:flex;gap:14px;margin-top:16px;align-items:center;padding:0 6px}
+button{font-family:inherit;border:0;cursor:pointer;touch-action:manipulation}
+#clear{flex:1;height:58px;border-radius:16px;font-size:16px;font-weight:900;color:#5c0d09;background:linear-gradient(180deg,#fff,#ffd9a8 60%,#f0b96a);box-shadow:0 6px 0 #8a5a1d,inset 0 2px 3px #fff;transition:transform .05s,box-shadow .05s}
+#clear:active{transform:translateY(5px);box-shadow:0 1px 0 #8a5a1d}
+.spinWrap{flex:1.5;display:flex;flex-direction:column;align-items:center;gap:3px}
+#spin{width:118px;height:118px;border-radius:50%;font-size:23px;font-weight:900;letter-spacing:3px;color:#fff;background:radial-gradient(circle at 34% 26%,#ffb3ab,#ff3b30 42%,#c40f08 78%,#8f0a05);box-shadow:0 10px 0 #5c0603,0 18px 28px rgba(0,0,0,.55),inset 0 4px 8px rgba(255,255,255,.65),inset 0 -12px 18px rgba(0,0,0,.45);transition:transform .05s,box-shadow .05s}
+#spin:active:not(:disabled){transform:translateY(9px);box-shadow:0 1px 0 #5c0603}
+#spin:disabled{filter:grayscale(.55) brightness(.8)}
+.spinWrap span{font-size:11px;font-weight:900;letter-spacing:3px;color:#ffe2c4}
+.settle{margin:16px 4px 0;background:linear-gradient(180deg,#fffdf2,#fff0c2);color:#5c2e00;border-radius:14px;padding:14px;text-align:center;display:none;box-shadow:0 4px 0 #6e0f0a}
+.settle .line{font-size:19px;font-weight:900}.settle button{background:#c4002f;color:#fff;padding:11px 18px;font-weight:900;border-radius:11px;margin-top:10px;box-shadow:0 4px 0 #6e0019}
+.rules{font-size:12px;color:#ffd9a8;line-height:1.8;margin-top:14px;text-align:center;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(10,4,2,.85);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
 .modal.on{display:flex}
-.card{background:linear-gradient(170deg,#2b1b4d,#160a24);border:2px solid #ffd94d;border-radius:20px;padding:24px 18px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 40px rgba(255,217,77,.35)}
-.card h2{margin:0 0 6px;color:#ffd94d;letter-spacing:3px}
-.card p{color:#e8e0ff;line-height:1.7}
-.card .amt{font-size:36px;font-weight:900;color:#7dffb0}
-.choices{display:flex;gap:10px;margin-top:14px}
-.choices button{flex:1}
-#ontime{background:#00b36b;color:#fff}#late{background:#e6005c;color:#fff}
-#take{width:100%;margin-top:10px;background:#ffd94d;color:#2b1b4d}
-.rules{font-size:12px;color:#9d8fc4;line-height:1.8;margin-top:14px;text-align:center}
-</style>
-</head>
-<body>
-<div class="wrap">
-<h1>租霸小瑪莉</h1>
-<div class="sub">押中租霸，反而賺錢</div>
-<div class="bar">
-<div class="stat"><b id="bal">100</b><span>押金幣</span></div>
+.card{background:linear-gradient(170deg,#fff8e1,#ffe3a1);border:4px solid #e63329;border-radius:24px;padding:24px 18px;max-width:380px;width:100%;text-align:center;color:#5c2e00;box-shadow:0 12px 0 #6e0f0a}
+.card h2{color:#c4002f;letter-spacing:3px}.card .amt{font-size:38px;font-weight:900;color:#0a7a42;font-family:"Courier New",monospace}
+.choices{display:flex;gap:12px;margin-top:16px}.choices button{flex:1;height:64px;border-radius:16px;font-size:17px;font-weight:900;color:#fff;transition:transform .05s,box-shadow .05s}
+#ontime{background:linear-gradient(180deg,#2ecc71,#0a7a42);box-shadow:0 7px 0 #054d29}
+#late{background:linear-gradient(180deg,#ff6b5e,#c4002f);box-shadow:0 7px 0 #6e0019}
+.choices button:active{transform:translateY(6px)}
+#take{width:100%;margin-top:14px;height:54px;border-radius:14px;background:linear-gradient(180deg,#ffe259,#ffb400);color:#5c2e00;font-weight:900;box-shadow:0 6px 0 #8a5a00}
+#take:active{transform:translateY(5px)}
+</style></head><body><div class="wrap"><div class="cabinet">
+<i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
+<div class="marquee"><h1>租霸小瑪莉</h1><div class="sub">押中租霸，反而賺錢</div><div class="bulbs" id="bulbs"></div></div>
+<div class="toprow"><div class="stat"><b id="bal">100</b><span>押金幣</span></div>
 <div class="stat"><b id="betTotal">0</b><span>本局押注</span></div>
 <div class="stat"><b id="rageN">0 / 2</b><span>怨氣</span></div>
-</div>
-<div class="board" id="board">
-<div class="center">
-<div class="big" id="cIcon">🚪</div>
-<div class="msg" id="cMsg">點格子押注<br>連點同事件加注</div>
+<div class="slot" id="slot"><div class="hole"></div><span>投幣</span></div></div>
+<div class="board" id="board"><div class="center" id="center">
+<div class="big" id="cIcon">🚪</div><div class="msg" id="cMsg">點格子押注<br>連點同事件加注</div>
+<div class="combo" id="combo"></div>
 <div class="hint">押的是事件，不是單格<br>差一格沒中，怨氣 +1<br>怨氣滿 2，解鎖 x50／x100</div>
-<div class="rage" id="rageTxt"></div>
-</div>
-</div>
-<div class="btns">
-<button id="clear">清除押注</button>
-<button id="spin">開門！</button>
-</div>
-<div class="settle" id="settle">
-<div class="line" id="settleLine"></div>
-<button id="copyBtn">複製結算句去留言</button>
-</div>
+<div class="rage" id="rageTxt"></div></div></div>
+<div class="btns"><button id="clear">清除押注</button>
+<div class="spinWrap"><button id="spin">開門！</button><span>用力拍下去</span></div></div>
+<div class="settle" id="settle"><div class="line" id="settleLine"></div><button id="copyBtn">複製結算句去留言</button></div>
 <div class="rules">灰格＝未解鎖，停中退回本局押注。中獎可比倍：猜下一位房客準時繳租或遲交，猜中翻倍、猜錯歸零。</div>
-</div>
-
-<div class="modal" id="modal">
-<div class="card">
-<h2>比倍？</h2>
+</div></div>
+<div class="modal" id="modal"><div class="card"><h2>比倍？</h2>
 <p>下一位房客，會準時繳租，還是遲交？<br>猜中翻倍可連比，猜錯全部歸零。</p>
 <div class="amt" id="pendingAmt">0</div>
-<div class="choices">
-<button id="ontime">準時繳租</button>
-<button id="late">遲交</button>
-</div>
-<button id="take">先收下，不比了</button>
-</div>
-</div>
-
+<div class="choices"><button id="ontime">準時繳租</button><button id="late">遲交</button></div>
+<button id="take">先收下，不比了</button></div></div>
 <script>
-const EVENTS={
- late:{name:"遲交租金",icon:"🕐",mult:2},
- noise:{name:"半夜噪音",icon:"🔊",mult:3},
- nail:{name:"牆壁釘洞",icon:"🔨",mult:5},
- balcony:{name:"垃圾陽台",icon:"🗑️",mult:10},
- owe:{name:"欠租三月",icon:"💸",mult:20},
- vanish:{name:"人間蒸發",icon:"👻",mult:50,high:true},
- hoard:{name:"垃圾屋",icon:"🏚️",mult:100,high:true}
-};
-// 20 格環繞順序：遲交6 噪音4 釘洞3 陽台3 欠租2 蒸發1 垃圾屋1
+const EVENTS={late:{name:"遲交租金",icon:"🕐",mult:2},noise:{name:"半夜噪音",icon:"🔊",mult:3},nail:{name:"牆壁釘洞",icon:"🔨",mult:5},balcony:{name:"垃圾陽台",icon:"🗑️",mult:10},owe:{name:"欠租三月",icon:"💸",mult:20},vanish:{name:"人間蒸發",icon:"👻",mult:50,high:true},hoard:{name:"垃圾屋",icon:"🏚️",mult:100,high:true}};
 const RING=["late","noise","nail","late","balcony","noise","late","owe","late","nail","balcony","noise","late","vanish","noise","late","nail","owe","balcony","hoard"];
-// 6x6 外圈座標（順時針）
-const POS=[];
-for(let c=1;c<=6;c++)POS.push([1,c]);
-for(let r=2;r<=6;r++)POS.push([r,6]);
-for(let c=5;c>=1;c--)POS.push([6,c]);
-for(let r=5;r>=2;r--)POS.push([r,1]);
-
-let balance=100,rage=0,bets={},spinning=false,pending=0,lastLine="";
-const $=id=>document.getElementById(id);
-const board=$("board"),cells=[];
-
-RING.forEach((key,i)=>{
- const e=EVENTS[key],d=document.createElement("div");
- d.className="cell"+(e.high?" locked":"");
- d.style.gridRow=POS[i][0];d.style.gridColumn=POS[i][1];
- d.innerHTML=`<div class="ic">${e.icon}</div><div class="nm">${e.name}</div><div class="mx">x${e.mult}</div><div class="bet"></div>`;
- d.onclick=()=>placeBet(key);
- board.appendChild(d);cells.push(d);
-});
-
+const POS=[];for(let c=1;c<=6;c++)POS.push([1,c]);for(let r=2;r<=6;r++)POS.push([r,6]);for(let c=5;c>=1;c--)POS.push([6,c]);for(let r=5;r>=2;r--)POS.push([r,1]);
+let balance=100,rage=0,bets={},spinning=false,pending=0,lastLine="",_pos=0,combo=0,lastBetAt=0,comboTimer=null;
+const $=id=>document.getElementById(id),board=$("board"),cells=[];
+for(let i=0;i<14;i++)$("bulbs").appendChild(document.createElement("i"));
+RING.forEach((key,i)=>{const e=EVENTS[key],d=document.createElement("div");
+d.className="cell"+(e.high?" locked":"");d.style.gridRow=POS[i][0];d.style.gridColumn=POS[i][1];
+d.innerHTML=`<i class="bulb"></i><div class="ic">${e.icon}</div><div class="nm">${e.name}</div><div class="mx">x${e.mult}</div><div class="bet"></div>`;
+d.addEventListener("pointerdown",ev=>{ev.preventDefault();placeBet(key,d);});
+board.appendChild(d);cells.push(d);});
+/* WebAudio：投幣、按鈕、燈泡、心跳 */
 let AC=null;
-function beep(f=880,t=.05){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t);o.start();o.stop(AC.currentTime+t);}catch(e){}}
-
+function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC;}
+function tone(f,t=.06,type="square",vol=.1,when=0,slideTo=null){try{const a=ac(),o=a.createOscillator(),g=a.createGain(),s=a.currentTime+when;
+o.type=type;o.frequency.setValueAtTime(f,s);if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,s+t);
+g.gain.setValueAtTime(vol,s);g.gain.exponentialRampToValueAtTime(.0008,s+t);
+o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+t+.02);}catch(e){}}
+function noiseHit(t=.04,vol=.14,when=0,fc=3200){try{const a=ac(),len=Math.max(1,a.sampleRate*t),buf=a.createBuffer(1,len,a.sampleRate),ch=buf.getChannelData(0);
+for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);
+const src=a.createBufferSource();src.buffer=buf;const fl=a.createBiquadFilter();fl.type="bandpass";fl.frequency.value=fc;fl.Q.value=1.1;
+const g=a.createGain(),s=a.currentTime+when;g.gain.setValueAtTime(vol,s);g.gain.exponentialRampToValueAtTime(.0008,s+t);
+src.connect(fl);fl.connect(g);g.connect(a.destination);src.start(s);}catch(e){}}
+function coinSound(step=0){const base=1560*Math.pow(2,Math.min(step,12)/12);
+tone(base,.09,"sine",.16);tone(base*1.5,.13,"sine",.1,.012);noiseHit(.035,.1,0,5200);
+tone(210,.07,"triangle",.12,.045,120);noiseHit(.05,.07,.05,900);}
+function clack(){noiseHit(.03,.16,0,2400);tone(320,.045,"square",.05,0,180);}
+function bulbTick(p){tone(1150-p*650,.028,"square",.055);noiseHit(.015,.035,0,4200);}
+function heartbeat(){tone(58,.13,"sine",.5,0,42);tone(52,.11,"sine",.38,.16,40);if(navigator.vibrate)navigator.vibrate([28,90,20]);}
+function winJingle(){[880,1108,1318,1760].forEach((f,i)=>tone(f,.16,"square",.11,i*.09));for(let i=0;i<6;i++)setTimeout(()=>coinSound(i+4),i*55);}
+function loseThud(){tone(160,.28,"triangle",.2,0,70);noiseHit(.12,.08,0,500);}
 function betSum(){return Object.values(bets).reduce((a,b)=>a+b,0);}
 function unlocked(){return rage>=2;}
-function render(){
- $("bal").textContent=balance;
- $("betTotal").textContent=betSum();
- $("rageN").textContent=Math.min(rage,2)+" / 2";
- $("rageTxt").textContent=unlocked()?"🔥 怨氣爆發！x50／x100 已解鎖":"";
- cells.forEach((d,i)=>{
-  const key=RING[i],b=bets[key]||0;
-  d.classList.toggle("hasbet",b>0);
-  d.querySelector(".bet").textContent=b>0?"押 "+b:"";
-  if(EVENTS[key].high){
-   d.classList.toggle("locked",!unlocked());
-   d.classList.toggle("unlocked",unlocked());
-  }
- });
- $("spin").textContent=balance<=0&&betSum()===0?"房東再掏 100":"開門！";
-}
-function placeBet(key){
- if(spinning)return;
- if(balance<=0){msg("🚪","押金沒了<br>先按房東再掏");return;}
- balance--;bets[key]=(bets[key]||0)+1;beep(660,.04);render();
-}
-$("clear").onclick=()=>{if(spinning)return;balance+=betSum();bets={};render();};
+function render(){$("bal").textContent=balance;$("betTotal").textContent=betSum();
+$("rageN").textContent=Math.min(rage,2)+" / 2";
+$("rageTxt").textContent=unlocked()?"🔥 怨氣爆發！x50／x100 已解鎖":"";
+cells.forEach((d,i)=>{const key=RING[i],b=bets[key]||0;
+d.classList.toggle("hasbet",b>0);d.querySelector(".bet").textContent=b>0?"押 "+b:"";
+if(EVENTS[key].high){d.classList.toggle("locked",!unlocked());d.classList.toggle("unlocked",unlocked());}});
+$("spin").textContent=balance<=0&&betSum()===0?"再掏100":"開門！";}
+function placeBet(key,el){if(spinning)return;
+if(balance<=0){msg("🚪","押金沒了<br>先按房東再掏");loseThud();return;}
+const now=performance.now();combo=(now-lastBetAt<450)?Math.min(combo+1,16):0;lastBetAt=now;
+clearTimeout(comboTimer);comboTimer=setTimeout(()=>{combo=0;$("combo").textContent="";},700);
+$("combo").textContent=combo>=2?"連按 x"+(combo+1)+"，手速不錯":"";
+balance--;bets[key]=(bets[key]||0)+1;coinSound(combo);
+if(navigator.vibrate)navigator.vibrate(9);
+const slot=$("slot");slot.classList.remove("coin");void slot.offsetWidth;slot.classList.add("coin");
+if(el){el.classList.add("pressed");setTimeout(()=>el.classList.remove("pressed"),90);}render();}
+$("clear").addEventListener("pointerdown",()=>{clack();if(navigator.vibrate)navigator.vibrate(12);});
+$("clear").onclick=()=>{if(spinning)return;balance+=betSum();bets={};combo=0;$("combo").textContent="";render();};
 function msg(icon,html){$("cIcon").textContent=icon;$("cMsg").innerHTML=html;}
 function showSettle(line){lastLine=line;$("settleLine").textContent="「"+line+"」";$("settle").style.display="block";}
-$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(lastLine);$("copyBtn").textContent="已複製";}catch(e){$("copyBtn").textContent=lastLine;}};
-
-$("spin").onclick=()=>{
- if(spinning)return;
- if(balance<=0&&betSum()===0){balance+=100;msg("💰","房東默默<br>又掏了 100");render();return;}
- if(betSum()===0){msg("👉","先點格子押注<br>押中租霸才賺錢");return;}
- spinning=true;$("spin").disabled=true;$("settle").style.display="none";
- const wasUnlocked=unlocked();
- const target=Math.floor(Math.random()*20);
- const laps=3+Math.floor(Math.random()*3); // 3–5 圈
- let steps=laps*20+((target-currentPos())+20)%20;
- if(steps<60)steps+=20;
- let i=0,pos=currentPos();
- const tick=()=>{
-  cells.forEach(d=>d.classList.remove("lit"));
-  pos=(pos+1)%20;cells[pos].classList.add("lit");
-  beep(500+ (i/steps)*700,.03);
-  i++;
-  if(i<steps){
-   const p=i/steps;
-   const delay=p<.55?42:p<.8?80:p<.92?150:260; // 最後逐格跳
-   setTimeout(tick,delay);
-  }else{
-   spinning=false;$("spin").disabled=false;
-   settle(pos,wasUnlocked);
-  }
- };
- tick();
-};
-let _pos=0;
-function currentPos(){return _pos;}
-function settle(pos,wasUnlocked){_pos=pos;
- const key=RING[pos],e=EVENTS[key],total=betSum(),myBet=bets[key]||0;
- msg(e.icon,e.name+"<br>x"+e.mult);
- if(e.high&&!wasUnlocked){
-  balance+=total; // 灰格停中退押金
-  showSettle("停在灰格，押金退回來了，怨氣還在累積");
-  msg(e.icon,"灰格未解鎖<br>本局押注全退");
- }else if(myBet>0){
-  pending=myBet*e.mult;
-  rage=0;
-  if(key==="hoard")showSettle("我押中垃圾屋 x100，現實裡押金還不夠賠");
-  else if(key==="vanish")showSettle("我押中人間蒸發 x50，人找不到，錢先找到了");
-  else showSettle("我押中"+e.name+" x"+e.mult+"，押中租霸反而賺錢");
-  beep(1320,.18);if(navigator.vibrate)navigator.vibrate([60,40,120]);
-  bets={};render();
-  $("pendingAmt").textContent=pending;
-  $("modal").classList.add("on");
-  return;
- }else{
-  // 差一格：停格與任一押注格環上相鄰
-  const near=[(pos+19)%20,(pos+1)%20].some(p=>(bets[RING[p]]||0)>0);
-  const nearHoard=[(pos+19)%20,(pos+1)%20].some(p=>RING[p]==="hoard");
-  if(near&&!wasUnlocked){rage=Math.min(rage+1,2);}
-  if(nearHoard)showSettle("差一格就是垃圾屋，我押金先沒了");
-  else if(near)showSettle("差一格就中了，怨氣 +1，下一把更想押");
-  else showSettle("沒押中，押金先沒了，房客還在裡面");
-  if(near)msg(e.icon,"差一格！<br>怨氣 "+Math.min(rage,2)+" / 2");
- }
- if(wasUnlocked)rage=0; // 解鎖局用完歸零
- bets={};render();
-}
-function guess(choice){
- const answer=Math.random()<.5?"ontime":"late";
- if(choice===answer){
-  pending*=2;$("pendingAmt").textContent=pending;
-  beep(1560,.15);msg("🎉","猜中了！<br>獎金翻倍");
- }else{
-  pending=0;$("modal").classList.remove("on");
-  msg("💸","猜錯，全部歸零<br>下一位房客不講武德");
-  showSettle("比倍猜錯全歸零，我到底在租給誰");
-  render();
- }
-}
-$("ontime").onclick=()=>guess("ontime");
-$("late").onclick=()=>guess("late");
-$("take").onclick=()=>{balance+=pending;pending=0;$("modal").classList.remove("on");msg("💰","收下獎金<br>押金暫時保住了");render();};
+$("copyBtn").onclick=async()=>{clack();try{await navigator.clipboard.writeText(lastLine);$("copyBtn").textContent="已複製";}catch(e){$("copyBtn").textContent=lastLine;}};
+function lightTrail(pos){cells.forEach(d=>d.classList.remove("lit","trail1","trail2","trail3"));
+cells[pos].classList.add("lit");cells[(pos+19)%20].classList.add("trail1");
+cells[(pos+18)%20].classList.add("trail2");cells[(pos+17)%20].classList.add("trail3");}
+$("spin").onclick=()=>{clack();if(spinning)return;
+if(balance<=0&&betSum()===0){balance+=100;coinSound(3);coinSound(5);msg("💰","房東默默<br>又掏了 100");render();return;}
+if(betSum()===0){msg("👉","先點格子押注<br>押中租霸才賺錢");loseThud();return;}
+if(navigator.vibrate)navigator.vibrate(35);
+spinning=true;$("spin").disabled=true;$("settle").style.display="none";combo=0;$("combo").textContent="";
+const wasUnlocked=unlocked(),target=Math.floor(Math.random()*20),laps=3+Math.floor(Math.random()*3);
+let steps=laps*20+((target-_pos)+20)%20;if(steps<60)steps+=20;
+let i=0,pos=_pos;
+const tick=()=>{pos=(pos+1)%20;i++;const p=i/steps,remain=steps-i;
+lightTrail(pos);bulbTick(p);
+if(remain<=6&&remain>0){heartbeat();const c=$("center");c.classList.remove("heartbeat");void c.offsetWidth;c.classList.add("heartbeat");
+msg("😬","差 "+remain+" 格……<br>拜託停在那裡");}
+if(i<steps){setTimeout(tick,34+560*Math.pow(p,4.2));}
+else{spinning=false;$("spin").disabled=false;setTimeout(()=>settle(pos,wasUnlocked),240);}};
+tick();};
+function settle(pos,wasUnlocked){_pos=pos;const key=RING[pos],e=EVENTS[key],total=betSum(),myBet=bets[key]||0;
+msg(e.icon,e.name+"<br>x"+e.mult);
+if(e.high&&!wasUnlocked){balance+=total;showSettle("停在灰格，押金退回來了，怨氣還在累積");
+msg(e.icon,"灰格未解鎖<br>本局押注全退");loseThud();}
+else if(myBet>0){pending=myBet*e.mult;rage=0;
+if(key==="hoard")showSettle("我押中垃圾屋 x100，現實裡押金還不夠賠");
+else if(key==="vanish")showSettle("我押中人間蒸發 x50，人找不到，錢先找到了");
+else showSettle("我押中"+e.name+" x"+e.mult+"，押中租霸反而賺錢");
+winJingle();if(navigator.vibrate)navigator.vibrate([60,40,120,40,180]);
+bets={};render();$("pendingAmt").textContent=pending;$("modal").classList.add("on");return;}
+else{const near=[(pos+19)%20,(pos+1)%20].some(p=>(bets[RING[p]]||0)>0);
+const nearHoard=[(pos+19)%20,(pos+1)%20].some(p=>RING[p]==="hoard");
+if(near&&!wasUnlocked)rage=Math.min(rage+1,2);
+if(nearHoard)showSettle("差一格就是垃圾屋，我押金先沒了");
+else if(near)showSettle("差一格就中了，怨氣 +1，下一把更想押");
+else showSettle("沒押中，押金先沒了，房客還在裡面");
+if(near){msg(e.icon,"差一格！<br>怨氣 "+Math.min(rage,2)+" / 2");heartbeat();}else loseThud();}
+if(wasUnlocked)rage=0;bets={};render();}
+function guess(choice){clack();const answer=Math.random()<.5?"ontime":"late";
+if(choice===answer){pending*=2;$("pendingAmt").textContent=pending;winJingle();
+msg("🎉","猜中了！<br>獎金翻倍");if(navigator.vibrate)navigator.vibrate([50,40,110]);}
+else{pending=0;$("modal").classList.remove("on");msg("💸","猜錯，全部歸零<br>下一位房客不講武德");
+showSettle("比倍猜錯全歸零，我到底在租給誰");loseThud();render();}}
+$("ontime").onclick=()=>guess("ontime");$("late").onclick=()=>guess("late");
+$("take").onclick=()=>{clack();balance+=pending;pending=0;$("modal").classList.remove("on");coinSound(6);
+msg("💰","收下獎金<br>押金暫時保住了");render();};
 render();
-</script>
-</body>
-</html>
+</script></body></html>
